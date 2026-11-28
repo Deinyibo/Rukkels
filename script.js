@@ -56,8 +56,8 @@ function subtotal(){
 function fee(){ return (method === "delivery" && cartCount()) ? DELIVERY_FEE : 0; }
 
 /* ---------- state ---------- */
-var cart = {};
 var method = "pickup";
+var cart = loadCart();
 var order = {};
 var activeCat = "All";
 
