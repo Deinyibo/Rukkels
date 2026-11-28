@@ -1,7 +1,7 @@
 /* ============ Rukkels Foods'n'More — script.js (FINAL) ============ */
 
-var WA = "2348012345678"; /* <-- replace with your real WhatsApp number */
-var BANK = { name: "GTBank", acctName: "Rukkels Foods'n'More", number: "0123 456 789" }; /* <-- your real bank details */
+var WA = "2348136168868"; /* <-- replace with your real WhatsApp number */
+var BANK = { name: "Opay", acctName: "Braide Deinyibo Donald", number: "7053403284" }; /* <-- your real bank details */
 var DELIVERY_FEE = 2000;
 
 var PRODUCTS = [
@@ -233,3 +233,119 @@ function stepOne() {
   var tom = new Date(); tom.setDate(tom.getDate() + 1); tom.setHours(0, 0, 0, 0);
   if (d < tom) { toast("We need at least 24 hours' notice — please pick a later date."); return; }
   if (d.getDay() === 0) {
+    toast("We are closed on Sundays — please choose another day."); return; }
+  od = { name: name, phone: phone, date: date, time: time, place: place };
+  renderStep(2);
+}
+function gv(id) {
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+function copyAcct() {
+  var done = function () { toast("Account number copied."); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(BANK.number).then(done, function () { toast(BANK.number); });
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = BANK.number;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { toast(BANK.number); }
+    document.body.removeChild(ta);
+  }
+}
+function finishOrder() {
+  orderCode = "RKL-" + Math.floor(1000 + Math.random() * 9000);
+  var items = [];
+  for (var k in cart) {
+    var p = byId(+k);
+    if (p) items.push(cart[k] + "x " + p.name + " (" + fmt(p.price * cart[k]) + ")");
+  }
+  var msg = "Hello Rukkels Foods'n'More! New order " + orderCode + ":\n\n"
+    + items.join("\n") + "\n\n"
+    + "Subtotal: " + fmt(cartSubtotal()) + "\n"
+    + (method === "delivery" ? "Delivery: " + fmt(DELIVERY_FEE) + "\n" : "Pickup (free)\n")
+    + "Total: " + fmt(cartGrand()) + "\n\n"
+    + "Name: " + od.name + "\n"
+    + "Phone: " + od.phone + "\n"
+    + "Date: " + od.date + " at " + od.time + "\n"
+    + (method === "delivery" ? "Deliver to: " : "Pickup note: ") + (od.place || "-") + "\n\n"
+    + "I have made the bank transfer of " + fmt(cartGrand()) + ".";
+  waLink = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  renderStep(3);
+  cart = {}; saveCart(); renderCart();
+}
+
+/* ---------- Catering form ---------- */
+function caterSubmit(e) {
+  e.preventDefault();
+  var name = gv("evName"), phone = gv("evPhone");
+  if (!name || !phone) { toast("Please add your name and phone number."); return false; }
+  var msg = "Hello Rukkels! Catering request:\n\n"
+    + "Name: " + name + "\n"
+    + "Phone: " + phone + "\n"
+    + "Event: " + gv("evType") + "\n"
+    + "Guests: " + (gv("evGuests") || "-") + "\n"
+    + "Date: " + (gv("evDate") || "-") + "\n"
+    + "Details: " + (gv("evMsg") || "-");
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+  toast("Opening WhatsApp with your request...");
+  return false;
+}
+
+/* ---------- Sunday banner ---------- */
+function closedBanner() {
+  var b = document.getElementById("closedBanner"); if (!b) return;
+  if (new Date().getDay() === 0) {
+    b.textContent = "We are closed today (Sunday) — orders placed now will be prepared from Monday.";
+    b.classList.add("show");
+  }
+}
+
+/* ---------- Reveal on scroll ---------- */
+function initReveal() {
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    for (var i = 0; i < els.length; i++) els[i].classList.add("in");
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    for (var j = 0; j < entries.length; j++) {
+      if (entries[j].isIntersecting) {
+        entries[j].target.classList.add("in");
+        io.unobserve(entries[j].target);
+      }
+    }
+  }, { threshold: 0.12 });
+  for (var i = 0; i < els.length; i++) io.observe(els[i]);
+}
+
+/* ---------- Header shadow ---------- */
+window.addEventListener("scroll", function () {
+  var hd = document.getElementById("hd");
+  if (hd) hd.classList.toggle("scrolled", window.scrollY > 20);
+});
+
+/* ---------- Mobile menu ---------- */
+(function () {
+  var btn = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("nav");
+  if (!btn || !nav) return;
+  btn.removeAttribute("onclick");
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    nav.classList.toggle("open");
+  });
+  var links = nav.querySelectorAll("a");
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { nav.classList.remove("open"); });
+  }
+})();
+
+/* ---------- Boot ---------- */
+renderFilters();
+renderGrid("All");
+renderCart();
+closedBanner();
+initReveal();
+window.RUKKELS_OK = true;
