@@ -1,1 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rukkels Foods'n'More — Luxury Cakes, Small Chops &amp; Party Trays, Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#b96e8c; --rose-deep:#a0526f; --blush:#faf1f4; --bg:#fdf8f5;
+  --gold:#b8913f; --gold-soft:#e2c98d; --ink:#33262b;
+  --gold-grad:linear-gradient(135deg,#b8913f 0%,#e2c98d 50%,#b8913f 100%);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-weight:300}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+
+/* ---------- Header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(253,248,245,.92);backdrop-filter:blur(10px);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 30px rgba(51,38,43,.08)}
+.hd-in{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--serif);font-size:1.45rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:.02em}
+.logo em{color:var(--rose);font-weight:500}
+.logo .dot{width:38px;height:38px;border-radius:50%;background:var(--gold-grad);color:#fff;display:grid;place-items:center;font-size:1.05rem;font-weight:600;box-shadow:0 4px 14px rgba(184,145,63,.35)}
+nav.desk{display:flex;gap:34px}
+nav.desk a{text-decoration:none;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400;position:relative;padding:6px 0}
+nav.desk a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold-grad);transition:width .3s}
+nav.desk a:hover::after{width:100%}
+.hd-right{display:flex;align-items:center;gap:14px}
+.cart-btn{position:relative;border:none;background:var(--ink);color:#fff;font-family:var(--sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px;border-radius:100px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.cart-count{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--gold-grad);color:#fff;font-size:.72rem;display:none;place-items:center;font-weight:600}
+.cart-count.show{display:grid}
+.burger{display:none;border:none;background:none;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+#mNav{display:none;flex-direction:column;background:#fff;padding:24px;border-top:1px solid var(--blush)}
+#mNav.open{display:flex}
+#mNav a{text-decoration:none;padding:12px 0;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px dashed var(--blush)}
+@media(max-width:860px){nav.desk{display:none}.burger{display:block}}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px;background:
+  radial-gradient(900px 500px at 85% 10%, rgba(226,201,141,.25), transparent 60%),
+  radial-gradient(700px 500px at 5% 90%, rgba(185,110,140,.14), transparent 60%), var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.eyebrow{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.hero h1{font-family:var(--serif);font-size:clamp(2.8rem,6vw,4.6rem);font-weight:500;line-height:1.08;margin:18px 0 22px}
+.hero h1 em{color:var(--rose)}
+.hero p.sub{font-size:1.08rem;max-width:480px;color:#5c4950;margin-bottom:34px}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap}
+.btn-gold{background:var(--gold-grad);color:#fff;text-decoration:none;padding:16px 34px;border-radius:100px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;box-shadow:0 10px 26px rgba(184,145,63,.35);transition:transform .25s}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--rose);color:var(--rose-deep);text-decoration:none;padding:16px 34px;border-radius:100px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:background .25s}
+.btn-ghost:hover{background:var(--blush)}
+.hero-stats{display:flex;gap:38px;margin-top:52px}
+.hero-stats b{font-family:var(--serif);font-size:1.9rem;font-weight:600;display:block;color:var(--ink)}
+.hero-stats span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#8a737c}
+.arch-wrap{position:relative;display:grid;place-items:center}
+.arch{width:min(400px,88%);aspect-ratio:3/4;border-radius:200px 200px 26px 26px;background:linear-gradient(160deg,#f6dfe7,#efd9b6);display:grid;place-items:center;position:relative;box-shadow:0 40px 80px rgba(160,82,111,.22)}
+.arch::before{content:"";position:absolute;inset:14px;border:1.5px solid var(--gold);border-radius:186px 186px 18px 18px;pointer-events:none}
+.arch .cake{font-size:7rem;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(160,82,111,.3))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.badge-f{position:absolute;background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 14px 34px rgba(51,38,43,.14);font-size:.82rem;font-weight:400;display:flex;gap:10px;align-items:center}
+.badge-f b{font-family:var(--serif);font-size:1.05rem;display:block;color:var(--rose-deep)}
+.b1{top:14%;left:-4%}.b2{bottom:10%;right:-2%}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.arch-wrap{order:-1}.b1{left:2%}.b2{right:2%}}
+
+/* ---------- Ticker ---------- */
+.ticker-wrap{background:var(--ink);color:#f3e7d3;overflow:hidden;padding:16px 0}
+.ticker{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:tick 26s linear infinite}
+.ticker span{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:44px}
+.ticker .star{color:var(--gold-soft);font-style:normal}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- Section heads ---------- */
+.sec-head{text-align:center;max-width:640px;margin:0 auto 56px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(2.1rem,4.4vw,3.1rem);font-weight:500;margin:14px 0 10px;line-height:1.15}
+.sec-head h2 em{color:var(--rose)}
+.sec-head p{color:#5c4950}
+.ornament{color:var(--gold);letter-spacing:.5em;font-size:.8rem}
+
+/* ---------- Why ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.why-card{background:#fff;border-radius:24px;padding:40px 32px;text-align:center;box-shadow:0 16px 44px rgba(51,38,43,.06);border:1px solid #f6e8ee;transition:transform .3s}
+.why-card:hover{transform:translateY(-6px)}
+.why-card .ic{width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:1.7rem}
+.why-card h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-bottom:10px}
+.why-card p{font-size:.94rem;color:#5c4950}
+@media(max-width:860px){.why-grid{grid-template-columns:1fr}}
+
+/* ---------- Menu ---------- */
+#menu{background:linear-gradient(180deg,var(--bg),var(--blush) 120%)}
+.filters{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.filter{border:1px solid #e6cbd5;background:#fff;color:var(--ink);font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:11px 24px;border-radius:100px;cursor:pointer;transition:all .25s}
+.filter.active{background:var(--gold-grad);border-color:transparent;color:#fff;font-weight:500;box-shadow:0 8px 20px rgba(184,145,63,.3)}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:#fff;border-radius:22px;padding:18px 18px 22px;box-shadow:0 12px 34px rgba(51,38,43,.06);border:1px solid #f6e8ee;animation:pop .5s both;transition:transform .3s}
+.card:hover{transform:translateY(-5px)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tile{aspect-ratio:1/1;border-radius:16px;background:linear-gradient(150deg,var(--blush),#f3e3d2);display:grid;place-items:center;margin-bottom:16px}
+.tile span{font-size:3.6rem;filter:drop-shadow(0 10px 14px rgba(160,82,111,.22))}
+.card .cat{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.card h3{font-family:var(--serif);font-size:1.22rem;font-weight:600;margin:5px 0 6px;line-height:1.25}
+.card .desc{font-size:.85rem;color:#8a737c;min-height:42px}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.price{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--rose-deep)}
+.add{width:40px;height:40px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:1.3rem;cursor:pointer;transition:background .25s,transform .2s;line-height:1}
+.add:hover{background:var(--rose-deep);transform:scale(1.08)}
+.empty{grid-column:1/-1;text-align:center;color:#8a737c;padding:40px 0}
+@media(max-width:1020px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.menu-grid{grid-template-columns:1fr}.card .desc{min-height:0}}
+
+/* ---------- How ---------- */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:56px}
+.step{text-align:center;padding:0 12px}
+.step .num{font-family:var(--serif);font-size:3.4rem;font-weight:600;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.step h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;margin:14px 0 8px}
+.step p{font-size:.94rem;color:#5c4950}
+@media(max-width:860px){.how-grid{grid-template-columns:1fr;gap:40px}}
+.policy-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;border-top:1px dashed #dcc3cd;padding-top:48px}
+.policy{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #f6e8ee;border-radius:18px;padding:20px 22px;font-size:.92rem;color:#5c4950}
+.policy strong{color:var(--ink);font-weight:500}
+.policy .ic{font-size:1.3rem}
+@media(max-width:760px){.policy-strip{grid-template-columns:1fr}}
+.policy-note{background:var(--blush);border:1px dashed #dcc3cd;border-radius:14px;padding:14px 18px;font-size:.88rem;color:#7a5a68;margin-bottom:18px}
+
+/* ---------- Catering ---------- */
+#catering{background:var(--bg)}
+.cater{background:linear-gradient(150deg,#3d2531,#2b1a23);border-radius:32px;padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:56px;color:#f3e7ec;position:relative;overflow:hidden}
+.cater::before{content:"";position:absolute;top:-120px;right:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(226,201,141,.22),transparent 70%)}
+.cater h2{font-family:var(--serif);font-size:clamp(2rem,4vw,2.8rem);font-weight:500;margin:14px 0 16px;line-height:1.15}
+.cater h2 em{color:var(--gold-soft)}
+.cater p{color:#cfb3c0;font-size:.98rem;max-width:440px}
+.facts{margin-top:28px;display:grid;gap:12px;font-size:.94rem}
+.facts .tick{color:var(--gold-soft);margin-right:10px;font-weight:600}
+.cater-form{background:rgba(255,255,255,.06);border:1px solid rgba(226,201,141,.25);border-radius:24px;padding:32px;backdrop-filter:blur(4px)}
+.cater-form h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:#fff}
+.cater-form p{font-size:.86rem;color:#cfb3c0;margin:6px 0 20px}
+@media(max-width:900px){.cater{grid-template-columns:1fr}}
+
+/* ---------- Forms ---------- */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin-bottom:7px;color:inherit;opacity:.85}
+.field input,.field select,.field textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid #e0c9d2;background:#fff;font-family:var(--sans);font-size:.95rem;color:var(--ink);outline:none;transition:border-color .2s}
+.cater-form .field input,.cater-form .field select,.cater-form .field textarea{background:rgba(255,255,255,.94)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.submit{width:100%;border:none;background:var(--gold-grad);color:#fff;font-family:var(--sans);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:16px;border-radius:100px;cursor:pointer;box-shadow:0 10px 24px rgba(184,145,63,.32);transition:transform .2s}
+.submit:hover{transform:translateY(-2px)}
+.backlink{display:block;text-align:center;margin-top:14px;font-size:.85rem;color:var(--rose-deep)}
+
+/* ---------- Love notes ---------- */
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.note{background:#fff;border-radius:24px;padding:34px 30px;border:1px solid #f6e8ee;box-shadow:0 14px 38px rgba(51,38,43,.06);display:flex;flex-direction:column}
+.stars{color:var(--gold);letter-spacing:.2em;margin-bottom:16px}
+.note .quote{font-family:var(--serif);font-size:1.16rem;font-style:italic;line-height:1.5;color:#4c3a42;flex:1}
+.note .who{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:18px;border-top:1px dashed #eedde4}
+.note .who b{display:block;font-weight:500;font-size:.95rem}
+.note .who span{font-size:.8rem;color:#8a737c}
+.heart{border:1px solid #e6cbd5;background:#fff;border-radius:100px;padding:7px 14px;font-size:.82rem;cursor:pointer;color:var(--rose-deep);transition:all .25s}
+.heart.loved{background:var(--rose-deep);color:#fff;border-color:transparent}
+@media(max-width:860px){.notes-grid{grid-template-columns:1fr}}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.c-card{background:#fff;border-radius:24px;padding:38px 30px;text-align:center;border:1px solid #f6e8ee;box-shadow:0 14px 38px rgba(51,38,43,.06)}
+.c-card .ic{font-size:2rem;margin-bottom:14px}
+.c-card h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-bottom:8px}
+.c-card p{font-size:.93rem;color:#5c4950}
+a.inline{color:var(--rose-deep);font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold-soft)}
+.socials{display:flex;justify-content:center;gap:16px;margin-top:48px}
+.soc{width:52px;height:52px;border-radius:50%;background:#fff;border:1px solid #e6cbd5;display:grid;place-items:center;font-size:1.3rem;text-decoration:none;transition:all .25s}
+.soc:hover{background:var(--gold-grad);border-color:transparent;transform:translateY(-4px)}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+
+/* ---------- Footer ---------- */
+footer{background:var(--ink);color:#cfb3c0;padding:72px 0 32px}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(226,201,141,.18)}
+.ft-brand .logo{color:#fff;margin-bottom:16px}
+.ft-brand p{font-size:.9rem;max-width:300px}
+footer h4{font-family:var(--serif);color:#fff;font-size:1.15rem;font-weight:600;margin-bottom:16px}
+footer a{display:block;color:#cfb3c0;text-decoration:none;font-size:.9rem;margin-bottom:9px;transition:color .2s}
+footer a:hover{color:var(--gold-soft)}
+footer p{font-size:.9rem;margin-bottom:9px}
+.ft-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;font-size:.82rem;color:#96707f}
+.ft-bottom em{color:var(--rose)}
+@media(max-width:860px){.ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ft-grid{grid-template-columns:1fr}}
+
+/* ---------- Floating WhatsApp ---------- */
+.wa-float{position:fixed;bottom:26px;right:26px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.7rem;text-decoration:none;box-shadow:0 14px 34px rgba(37,211,102,.4);z-index:40;transition:transform .25s}
+.wa-float:hover{transform:scale(1.1)}
+
+/* ---------- Overlay / Drawer / Modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(51,38,43,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:#fff;z-index:70;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(51,38,43,.18)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px dashed #eedde4}
+.drawer-head h3{font-family:var(--serif);font-size:1.5rem;font-weight:600}
+.x-btn{border:none;background:var(--blush);width:38px;height:38px;border-radius:50%;font-size:1rem;cursor:pointer;color:var(--ink)}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 24px}
+.drawer-body .empty{text-align:center;color:#8a737c;padding:60px 0;font-size:.94rem}
+.drawer-body .empty .big{font-size:3rem;display:block;margin-bottom:14px;color:var(--gold-soft)}
+.ci{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed #f2e2e9}
+.ci .th{width:58px;height:58px;border-radius:14px;background:var(--blush);display:grid;place-items:center;font-size:1.7rem;flex-shrink:0}
+.ci .nm{flex:1}
+.ci .nm b{font-weight:500;font-size:.93rem;display:block;line-height:1.3}
+.ci .nm>span{font-size:.78rem;color:#8a737c}
+.qty{display:inline-flex;align-items:center;gap:12px;margin-top:7px;background:var(--blush);border-radius:100px;padding:4px 10px}
+.qty button{border:none;background:#fff;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:.95rem;color:var(--rose-deep);line-height:1}
+.qty b{font-size:.88rem;font-weight:500}
+.ci .pr{font-family:var(--serif);font-weight:700;color:var(--rose-deep);font-size:1.05rem}
+.drawer-foot{border-top:1px dashed #eedde4;padding:18px 24px 24px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--blush);border-radius:100px;padding:5px;margin-bottom:16px}
+.seg button{border:none;background:none;font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;padding:10px;border-radius:100px;cursor:pointer;color:#8a737c}
+.seg button.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 3px 10px rgba(51,38,43,.1)}
+.tot-row{display:flex;justify-content:space-between;font-size:.92rem;color:#5c4950;padding:4px 0}
+.tot-row.grand{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink);border-top:1px dashed #eedde4;margin-top:8px;padding-top:12px}
+.checkout-btn{width:100%;margin-top:14px;border:none;background:var(--gold-grad);color:#fff;font-family:var(--sans);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:16px;border-radius:100px;cursor:pointer;box-shadow:0 10px 24px rgba(184,145,63,.32)}
+.mini-note{text-align:center;font-size:.75rem;color:#a98d97;margin-top:12px;letter-spacing:.06em}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.sheet{background:#fff;border-radius:28px;width:min(560px,100%);max-height:88vh;overflow-y:auto;padding:36px 34px;position:relative;box-shadow:0 40px 90px rgba(51,38,43,.3);transform:translateY(16px);transition:transform .3s}
+.modal.open .sheet{transform:none}
+.sheet .x-btn{position:absolute;top:18px;right:18px}
+.steps{display:flex;gap:8px;margin-bottom:26px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--blush)}
+.steps i.on{background:var(--gold-grad)}
+.co-title{font-family:var(--serif);font-size:1.8rem;font-weight:600}
+.co-sub{font-size:.85rem;color:#8a737c;margin:4px 0 20px}
+.bank{background:var(--blush);border-radius:18px;padding:20px 22px;margin-bottom:20px}
+.bank .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:.93rem}
+.bank .row span{color:#8a737c}
+.bank .row b{font-weight:500}
+.copy{border:1px solid var(--gold);background:#fff;color:var(--gold);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:100px;cursor:pointer}
+.done-badge{width:74px;height:74px;border-radius:50%;background:var(--gold-grad);color:#fff;font-size:2rem;display:grid;place-items:center;margin:6px auto 18px;box-shadow:0 14px 34px rgba(184,145,63,.4)}
+.order-code{font-family:var(--serif);font-size:2rem;font-weight:700;text-align:center;color:var(--rose-deep);letter-spacing:.08em}
+.done-sub{text-align:center;font-size:.92rem;color:#5c4950;margin:12px 0 24px}
+.toast{position:fixed;bottom:100px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:.88rem;padding:14px 26px;border-radius:100px;box-shadow:0 16px 40px rgba(51,38,43,.3);opacity:0;pointer-events:none;transition:all .3s;z-index:90;text-align:center;max-width:88vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body id="top">
+
+<header id="hd">
+  <div class="hd-in">
+    <a class="logo" href="#top"><span class="dot">R</span>Rukkels <em>Foods'n'More</em></a>
+    <nav class="desk">
+      <a href="#menu">Menu</a>
+      <a href="#how">How it works</a>
+      <a href="#catering">Catering</a>
+      <a href="#love">Love notes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hd-right">
+      <button class="cart-btn" onclick="toggleCart(true)">&#10087; Cart <span class="cart-count" id="cartCount">0</span></button>
+      <button class="burger" onclick="toggleNav(true)" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+  <nav id="mNav">
+    <a href="#menu" onclick="toggleNav(false)">Menu</a>
+    <a href="#how" onclick="toggleNav(false)">How it works</a>
+    <a href="#catering" onclick="toggleNav(false)">Catering</a>
+    <a href="#love" onclick="toggleNav(false)">Love notes</a>
+    <a href="#contact" onclick="toggleNav(false)">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Lagos &middot; Est. 2021</span>
+      <h1>Baked with grace,<br>served with <em>love</em></h1>
+      <p class="sub">Luxury cakes, small chops and party trays — handcrafted fresh to order and delivered at your time, to your place.</p>
+      <div class="cta-row">
+        <a class="btn-gold" href="#menu">Explore the menu</a>
+        <a class="btn-ghost" href="#catering">Plan an event</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>2021</b><span>Since</span></div>
+        <div><b>500+</b><span>Events served</span></div>
+        <div><b>24hr</b><span>Notice, always fresh</span></div>
+      </div>
+    </div>
+    <div class="arch-wrap">
+      <div class="arch"><span class="cake">&#127874;</span></div>
+      <div class="badge-f b1">&#11088;<div><b>Fresh daily</b>Made to order</div></div>
+      <div class="badge-f b2">&#128666;<div><b>On-time delivery</b>Your date, your place</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why Rukkels</span>
+      <h2>Made the <em>patisserie</em> way</h2>
+      <div class="ornament">&#10022; &#10022; &#10022;</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="ic">&#127856;</div><h3>Fresh, never frozen</h3><p>Every cake, tray and chop is made after you order — nothing sits on a shelf waiting.</p></div>
+      <div class="why-card reveal"><div class="ic">&#128336;</div><h3>Right on time</h3><p>Your delivery arrives on the agreed date, at the agreed time, exactly where you want it.</p></div>
+      <div class="why-card reveal"><div class="ic">&#10084;&#65039;</div><h3>Crafted with care</h3><p>Five years of weddings, birthdays and boardrooms across Lagos — and every order still gets our full attention.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The menu</span>
+      <h2>Sweet &amp; savoury, <em>made to order</em></h2>
+      <p>Every item requires 24 hours' notice — that's how fresh it is.</p>
+      <div class="ornament">&#10022; &#10022; &#10022;</div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+Ma'am, here is Part 2 — the rest of the file. Paste it directly underneath Part 1, with no gap and nothing repeated:
+
+```html
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Order in three <em>easy</em> steps</h2>
+      <div class="ornament">&#10022; &#10022; &#10022;</div>
+    </div>
+    <div class="how-grid">
+      <div class="step reveal"><div class="num">01</div><h3>Choose &amp; order</h3><p>Pick your favourites from the menu and check out — at least 24 hours before you need them.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Pay by transfer</h3><p>Our bank details appear at checkout. Payment confirms your order before delivery.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>We deliver</h3><p>Fresh from our kitchen to your agreed date, time and place — anywhere in Lagos.</p></div>
+    </div>
+    <div class="policy-strip">
+      <div class="policy reveal"><span class="ic">&#128336;</span><div><strong>Open Monday – Saturday, 8am – 5pm.</strong> We rest on Sundays, so Sunday deliveries aren't available.</div></div>
+      <div class="policy reveal"><span class="ic">&#128197;</span><div><strong>24 hours' notice per product.</strong> Everything is made fresh to order — good things take a little time.</div></div>
+      <div class="policy reveal"><span class="ic">&#127974;</span><div><strong>Bank transfer only.</strong> Payment is required in full before delivery.</div></div>
+      <div class="policy reveal"><span class="ic">&#8617;&#65039;</span><div><strong>No refunds within 48 hours</strong> of your delivery date, as your order is already in preparation.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="catering">
+  <div class="wrap">
+    <div class="cater reveal">
+      <div>
+        <span class="eyebrow">Catering &amp; events</span>
+        <h2>Planning something <em>special?</em></h2>
+        <p>Weddings, birthdays, corporate events — tell us what you're dreaming of and we'll craft a menu your guests will talk about for weeks.</p>
+        <div class="facts">
+          <div><span class="tick">&#10003;</span>Custom cake design consultations</div>
+          <div><span class="tick">&#10003;</span>Full small-chops &amp; tray spreads</div>
+          <div><span class="tick">&#10003;</span>500+ events served across Lagos</div>
+        </div>
+      </div>
+      <form class="cater-form" onsubmit="caterSubmit(event)">
+        <h3>Request a quote</h3>
+        <p>Tell us about your event — we reply within business hours (Mon–Sat, 8am–5pm).</p>
+        <div class="two">
+          <div class="field"><label>Your name</label><input id="cf-name" required placeholder="Adaeze Okafor"></div>
+          <div class="field"><label>Phone / WhatsApp</label><input id="cf-phone" required placeholder="0801 234 5678"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>Event date</label><input type="date" id="cf-date" required></div>
+          <div class="field"><label>Guests</label><input type="number" id="cf-guests" min="10" placeholder="100" required></div>
+        </div>
+        <div class="field"><label>Tell us about it</label><textarea id="cf-msg" rows="3" placeholder="Wedding in Lekki, need a 3-tier cake + small chops for 100…"></textarea></div>
+        <button class="submit" type="submit">Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="love">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Love notes</span>
+      <h2>What our <em>customers</em> say</h2>
+      <div class="ornament">&#10022; &#10022; &#10022;</div>
+    </div>
+    <div class="notes-grid">
+      <div class="note reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"The red velvet cake for my mum's 60th was the centrepiece of the party. Everyone asked who made it."</p>
+        <div class="who"><div><b>Mrs. Adaeze O.</b><span>Birthday cake, Lekki</span></div><button class="heart" onclick="love(this)">&#9825; <span>24</span></button></div>
+      </div>
+      <div class="note reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"Rukkels catered our office end-of-year party — 200 guests, and the small chops finished before anything else."</p>
+        <div class="who"><div><b>Mr. Tunde A.</b><span>Corporate catering, VI</span></div><button class="heart" onclick="love(this)">&#9825; <span>31</span></button></div>
+      </div>
+      <div class="note reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"Ordered on Tuesday, delivered Saturday morning exactly as promised. Fresh, beautiful, delicious."</p>
+        <div class="who"><div><b>Miss Funmi B.</b><span>Party trays, Ikeja</span></div><button class="heart" onclick="love(this)">&#9825;
 
