@@ -133,6 +133,7 @@ function setMethod(m){
   method = m;
   $("mPickup").classList.toggle("on", m === "pickup");
   $("mDelivery").classList.toggle("on", m === "delivery");
+    saveCart();
   renderCart();
 }
 function toggleCart(force){
