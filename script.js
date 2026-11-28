@@ -1,343 +1,235 @@
-/* ============ Rukkels Foods'n'More — script.js ============ */
+/* ============ Rukkels Foods'n'More — script.js (FINAL) ============ */
 
-var WA = "2348012345678";   // WhatsApp number, country code, no +
-var DELIVERY_FEE = 2000;    // delivery fee in naira; pickup is free
-var BANK = {                // TODO: replace with your real account details
-  bank: "GTBank",
-  num: "0123 456 789",
-  name: "Rukkels Foods'n'More"
-};
-
-var CATS = ["All", "Cakes", "Small Chops", "Trays", "Drinks"];
+var WA = "2348012345678"; /* <-- replace with your real WhatsApp number */
+var BANK = { name: "GTBank", acctName: "Rukkels Foods'n'More", number: "0123 456 789" }; /* <-- your real bank details */
+var DELIVERY_FEE = 2000;
 
 var PRODUCTS = [
-  // --- Cakes ---
-  { id: 1,  cat: "Cakes",      icon: "🎂", name: "Vanilla Celebration Cake", price: 22000, desc: "Fluffy vanilla layers with silky buttercream — the classic party centrepiece." },
-  { id: 2,  cat: "Cakes",      icon: "❤️", name: "Red Velvet Cake",          price: 28000, desc: "Rich crimson layers with smooth cream cheese frosting." },
-  { id: 3,  cat: "Cakes",      icon: "🍫", name: "Chocolate Fudge Cake",     price: 26000, desc: "Deep, moist chocolate sponge under a glossy fudge ganache." },
-  { id: 4,  cat: "Cakes",      icon: "🍓", name: "Strawberry Dream Cake",    price: 27000, desc: "Light sponge layered with fresh strawberries and whipped cream." },
-  { id: 5,  cat: "Cakes",      icon: "🥥", name: "Coconut Delight Cake",     price: 24000, desc: "Tender coconut sponge with toasted flakes and cream frosting." },
-  { id: 6,  cat: "Cakes",      icon: "👑", name: "Royal Fruit Cake",         price: 32000, desc: "Rich, slow-baked fruitcake soaked and matured — fit for royalty." },
-  // --- Small Chops ---
-  { id: 7,  cat: "Small Chops", icon: "🍤", name: "Classic Small Chops",      price: 8000,  desc: "Samosa, spring rolls, puff puff and peppered chicken bites." },
-  { id: 8,  cat: "Small Chops", icon: "🌶️", name: "Peppered Gizzard Platter", price: 12000, desc: "Soft gizzard tossed in fiery pepper sauce — a crowd favourite." },
-  { id: 9,  cat: "Small Chops", icon: "🥟", name: "Spring Rolls & Samosa Box", price: 9000, desc: "Crispy, golden and generously filled. Perfect for sharing." },
-  { id: 10, cat: "Small Chops", icon: "🟡", name: "Puff Puff Party Pack",     price: 8000,  desc: "Soft, pillowy puff puff in a party-sized pack." },
-  { id: 11, cat: "Small Chops", icon: "🍗", name: "Grilled Chicken Bites",    price: 15000, desc: "Marinated, grilled and glazed — juicy in every bite." },
-  { id: 12, cat: "Small Chops", icon: "✨", name: "Deluxe Small Chops Platter", price: 20000, desc: "Our fullest spread: everything in the Classic, plus gizzard and grills." },
-  // --- Trays ---
-  { id: 13, cat: "Trays",      icon: "🥂", name: "Mini Party Tray",          price: 35000, desc: "Serves 15–20 guests. A neat spread for intimate gatherings." },
-  { id: 14, cat: "Trays",      icon: "👨‍👩‍👧", name: "Family Feast Tray",        price: 50000, desc: "Serves 25–35 guests. Generous and crowd-pleasing." },
-  { id: 15, cat: "Trays",      icon: "🎉", name: "Celebration Tray",         price: 65000, desc: "Serves 40–50 guests. Birthdays, showers and send-forths." },
-  { id: 16, cat: "Trays",      icon: "💃", name: "Grand Owambe Tray",        price: 85000, desc: "Serves 60+ guests. The full owambe experience on one tray." },
-  // --- Drinks ---
-  { id: 17, cat: "Drinks",     icon: "🌺", name: "Fresh Zobo (5L)",          price: 10000, desc: "Chilled hibiscus brew with ginger and pineapple." },
-  { id: 18, cat: "Drinks",     icon: "🍹", name: "Chapman Pitcher",          price: 12000, desc: "The Nigerian classic — fruity, fizzy and refreshing." },
-  { id: 19, cat: "Drinks",     icon: "🥛", name: "Tigernut Milk (5L)",       price: 11000, desc: "Creamy, naturally sweet kunun aya, made fresh." },
-  { id: 20, cat: "Drinks",     icon: "🍍", name: "Fruit Punch (5L)",         price: 15000, desc: "A vibrant blend of tropical fruits, served chilled." }
+  { id: 1,  name: "Classic Vanilla Cake",        desc: "Soft, buttery layers with silky vanilla buttercream.",        price: 18000, cat: "Cakes",       icon: "\u{1F370}" },
+  { id: 2,  name: "Rich Chocolate Fudge Cake",   desc: "Deep cocoa sponge under a glossy fudge frosting.",            price: 22000, cat: "Cakes",       icon: "\u{1F36B}" },
+  { id: 3,  name: "Red Velvet Dream",            desc: "Our signature crimson layers with cream-cheese frosting.",    price: 25000, cat: "Cakes",       icon: "\u{1F382}" },
+  { id: 4,  name: "Coconut Delight Cake",        desc: "Light sponge, toasted coconut and whipped cream.",            price: 20000, cat: "Cakes",       icon: "\u{1F965}" },
+  { id: 5,  name: "Fruit & Nut Celebration Cake",desc: "Loaded with fruits and nuts for your biggest occasions.",     price: 35000, cat: "Cakes",       icon: "\u{1F38E}" },
+  { id: 6,  name: "Small Chops Platter",         desc: "Samosa, spring rolls, puff puff and peppered chicken.",       price: 12000, cat: "Small Chops", icon: "\u{1F32F}" },
+  { id: 7,  name: "Peppered Gizzard",            desc: "Tender gizzard tossed in our house pepper sauce.",            price: 10000, cat: "Small Chops", icon: "\u{1F336}" },
+  { id: 8,  name: "Samosa & Spring Roll Box",    desc: "Crispy and golden — 20 pieces per box.",                      price: 8000,  cat: "Small Chops", icon: "\u{1F95F}" },
+  { id: 9,  name: "Puff Puff Party Pack",        desc: "Fifty fluffy, golden puff puffs, made fresh.",                price: 8500,  cat: "Small Chops", icon: "\u{1F369}" },
+  { id: 10, name: "Peppered Chicken Bites",      desc: "Juicy chicken bites in a sticky peppered glaze.",             price: 11000, cat: "Small Chops", icon: "\u{1F357}" },
+  { id: 11, name: "Birthday Treat Tray",         desc: "Cake, chops and sweet bites styled for birthdays.",           price: 30000, cat: "Trays",       icon: "\u{1F389}" },
+  { id: 12, name: "Corporate Lunch Tray",        desc: "Polished platters for office events and meetings.",           price: 45000, cat: "Trays",       icon: "\u{1F4BC}" },
+  { id: 13, name: "Owambe Tray (serves 25)",     desc: "The full party spread for 25 guests.",                        price: 65000, cat: "Trays",       icon: "\u{1F38A}" },
+  { id: 14, name: "Grand Owambe Tray (serves 50+)", desc: "Our biggest spread, for grand celebrations.",              price: 85000, cat: "Trays",       icon: "\u{1F451}" },
+  { id: 15, name: "Dessert Table Tray",          desc: "Mini cakes, chin chin and assorted sweet bites.",             price: 55000, cat: "Trays",       icon: "\u{1F9C1}" },
+  { id: 16, name: "Zobo (5 litres)",             desc: "Hibiscus brew with pineapple and ginger.",                    price: 9000,  cat: "Drinks",      icon: "\u{1F377}" },
+  { id: 17, name: "Chapman (5 litres)",          desc: "The classic Nigerian party mocktail, chilled.",               price: 12000, cat: "Drinks",      icon: "\u{1F379}" },
+  { id: 18, name: "Tigernut Milk (5 litres)",    desc: "Creamy, naturally sweet and dairy-free.",                     price: 10000, cat: "Drinks",      icon: "\u{1F95B}" },
+  { id: 19, name: "Smoothie Pack (12 bottles)",  desc: "Fresh fruit smoothies in mixed flavours.",                    price: 15000, cat: "Drinks",      icon: "\u{1F353}" },
+  { id: 20, name: "Fresh Fruit Punch (5 litres)",desc: "Chilled tropical punch for any gathering.",                   price: 11000, cat: "Drinks",      icon: "\u{1F34A}" }
 ];
 
-/* ---------- helpers ---------- */
-function $(id){ return document.getElementById(id); }
-function fmt(n){ return "\u20A6" + n.toLocaleString("en-NG"); }
-function prod(id){
-  for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
-}
-function cartCount(){
-  var n = 0;
-  for (var k in cart) n += cart[k];
-  return n;
-}
-function subtotal(){
-  var s = 0;
-  for (var k in cart) s += prod(+k).price * cart[k];
-  return s;
-}
-function fee(){ return (method === "delivery" && cartCount()) ? DELIVERY_FEE : 0; }
-
-/* ---------- state ---------- */
+var cart = {};
 var method = "pickup";
-var cart = loadCart();
-var order = {};
-var activeCat = "All";
+try {
+  cart = JSON.parse(localStorage.getItem("rukkels_cart")) || {};
+  method = localStorage.getItem("rukkels_method") || "pickup";
+} catch (e) { cart = {}; method = "pickup"; }
 
-/* ---------- menu ---------- */
-function renderFilters(){
-  $("filters").innerHTML = CATS.map(function(c){
-    return '<button class="fbtn' + (c === activeCat ? " on" : "") + '" onclick="setCat(\'' + c + '\')">' + c + '</button>';
-  }).join("");
+function saveCart() {
+  try {
+    localStorage.setItem("rukkels_cart", JSON.stringify(cart));
+    localStorage.setItem("rukkels_method", method);
+  } catch (e) {}
 }
-function setCat(c){ activeCat = c; renderFilters(); renderMenu(); }
+function byId(id) {
+  for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+  return null;
+}
+function fmt(n) { return "\u20A6" + n.toLocaleString("en-NG"); }
+function cartCount() {
+  var c = 0; for (var k in cart) c += cart[k]; return c;
+}
+function cartSubtotal() {
+  var s = 0; for (var k in cart) { var p = byId(+k); if (p) s += p.price * cart[k]; } return s;
+}
+function cartGrand() {
+  return cartSubtotal() + (method === "delivery" && cartCount() > 0 ? DELIVERY_FEE : 0);
+}
 
-function renderMenu(){
-  var list = PRODUCTS.filter(function(p){ return activeCat === "All" || p.cat === activeCat; });
-  $("grid").innerHTML = list.map(function(p){
-    return '<div class="card">'
+/* ---------- Toast ---------- */
+var toastTimer;
+function toast(msg) {
+  var t = document.getElementById("toast"); if (!t) return;
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- Menu ---------- */
+var CATS = ["All", "Cakes", "Small Chops", "Trays", "Drinks"];
+function renderFilters() {
+  var f = document.getElementById("filters"); if (!f) return;
+  var h = "";
+  for (var i = 0; i < CATS.length; i++) {
+    h += '<button class="fbtn' + (i === 0 ? " on" : "") + '" onclick="filterMenu(this,\'' + CATS[i] + "')\">" + CATS[i] + "</button>";
+  }
+  f.innerHTML = h;
+}
+function filterMenu(btn, cat) {
+  var btns = document.querySelectorAll(".fbtn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("on");
+  btn.classList.add("on");
+  renderGrid(cat);
+}
+function renderGrid(cat) {
+  var g = document.getElementById("grid"); if (!g) return;
+  var h = "";
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    var p = PRODUCTS[i];
+    if (cat !== "All" && p.cat !== cat) continue;
+    h += '<div class="card">'
       + '<div class="card-img">' + p.icon + '</div>'
       + '<div class="card-body">'
       + '<div class="card-cat">' + p.cat + '</div>'
       + '<h3 class="card-name">' + p.name + '</h3>'
       + '<p class="card-desc">' + p.desc + '</p>'
       + '<div class="card-foot"><span class="card-price">' + fmt(p.price) + '</span>'
-      + '<button class="add-btn" onclick="addToCart(' + p.id + ',this)">Add to cart</button></div>'
-      + '</div></div>';
-  }).join("");
+      + '<button class="add-btn" onclick="addToCart(' + p.id + ',this)">Add to cart</button>'
+      + '</div></div></div>';
+  }
+  g.innerHTML = h;
 }
 
-/* ---------- cart ---------- */
-function addToCart(id, btn){
+/* ---------- Cart ---------- */
+function addToCart(id, btn) {
   cart[id] = (cart[id] || 0) + 1;
-  renderCart();
-  if (btn){
-    btn.classList.add("added");
-    btn.textContent = "Added \u2713";
-    setTimeout(function(){
-      btn.classList.remove("added");
-      btn.textContent = "Add to cart";
-    }, 900);
+  saveCart(); renderCart();
+  var p = byId(id); if (p) toast(p.name + " added to cart");
+  if (btn) {
+    btn.classList.add("added"); btn.textContent = "Added";
+    setTimeout(function () { btn.classList.remove("added"); btn.textContent = "Add to cart"; }, 1200);
   }
-  toast(prod(id).name + " added to your cart");
 }
-function changeQty(id, d){
+function changeQty(id, d) {
   cart[id] = (cart[id] || 0) + d;
   if (cart[id] <= 0) delete cart[id];
-  renderCart();
+  saveCart(); renderCart();
 }
-function renderCart(){
-  var n = cartCount();
-  $("cartCount").textContent = n;
-  var keys = Object.keys(cart);
-  if (!keys.length){
-    $("cartItems").innerHTML = '<div class="cart-empty">Your cart is empty &mdash;<br>add something delicious.</div>';
-  } else {
-    $("cartItems").innerHTML = keys.map(function(k){
-      var p = prod(+k);
-      return '<div class="ci">'
-        + '<div class="ci-ic">' + p.icon + '</div>'
-        + '<div class="ci-info"><b>' + p.name + '</b><span>' + fmt(p.price) + ' each</span></div>'
-        + '<div class="ci-qty">'
-        + '<button onclick="changeQty(' + p.id + ',-1)">&minus;</button>'
-        + '<span>' + cart[k] + '</span>'
-        + '<button onclick="changeQty(' + p.id + ',1)">+</button>'
-        + '</div></div>';
-    }).join("");
+function setMethod(m) { method = m; saveCart(); renderCart(); }
+function renderCart() {
+  var countEl = document.getElementById("cartCount");
+  if (countEl) countEl.textContent = cartCount();
+  var mp = document.getElementById("mPickup"), md = document.getElementById("mDelivery");
+  if (mp) mp.classList.toggle("on", method === "pickup");
+  if (md) md.classList.toggle("on", method === "delivery");
+  var box = document.getElementById("cartItems"); if (!box) return;
+  var h = "";
+  for (var k in cart) {
+    var p = byId(+k); if (!p) continue;
+    h += '<div class="ci">'
+      + '<div class="ci-ic">' + p.icon + '</div>'
+      + '<div class="ci-info"><b>' + p.name + '</b><span>' + fmt(p.price) + '</span></div>'
+      + '<div class="ci-qty">'
+      + '<button onclick="changeQty(' + p.id + ',-1)" aria-label="Reduce">-</button>'
+      + '<span>' + cart[k] + '</span>'
+      + '<button onclick="changeQty(' + p.id + ',1)" aria-label="Increase">+</button>'
+      + '</div></div>';
   }
-  var sub = subtotal();
-  $("subTotal").textContent = fmt(sub);
-  $("feeRow").style.display = (method === "delivery" && n) ? "flex" : "none";
-  $("feeVal").textContent = fmt(fee());
-  $("grandTotal").textContent = fmt(sub + fee());
-  saveCart();
+  box.innerHTML = h || '<p class="cart-empty">Your cart is empty — something sweet awaits.</p>';
+  var sub = document.getElementById("subTotal"); if (sub) sub.textContent = fmt(cartSubtotal());
+  var feeRow = document.getElementById("feeRow");
+  if (feeRow) feeRow.style.display = (method === "delivery" && cartCount() > 0) ? "flex" : "none";
+  var feeVal = document.getElementById("feeVal"); if (feeVal) feeVal.textContent = fmt(DELIVERY_FEE);
+  var grand = document.getElementById("grandTotal"); if (grand) grand.textContent = fmt(cartGrand());
 }
-function setMethod(m){
-  method = m;
-  $("mPickup").classList.toggle("on", m === "pickup");
-  $("mDelivery").classList.toggle("on", m === "delivery");
-  saveCart();
-  renderCart();
+function toggleCart(open) {
+  var d = document.getElementById("drawer"), o = document.getElementById("overlay");
+  if (!d) return;
+  d.classList.toggle("open", open);
+  if (o) o.classList.toggle("open", open);
 }
-function toggleCart(force){
-  var open = (typeof force === "boolean") ? force : !$("drawer").classList.contains("open");
-  $("drawer").classList.toggle("open", open);
-  $("overlay").classList.toggle("open", open || $("modal").classList.contains("open"));
-}
-function toggleNav(force){
-  var n = $("nav");
+function toggleNav(force) {
+  var n = document.getElementById("nav"); if (!n) return;
   if (typeof force === "boolean") n.classList.toggle("open", force);
   else n.classList.toggle("open");
 }
 
-/* ---------- checkout ---------- */
-function minDateTime(){
-  var d = new Date(Date.now() + 24 * 3600 * 1000);
-  function p(x){ return (x < 10 ? "0" : "") + x; }
-  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate())
-       + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
-}
-function openCheckout(){
-  if (!cartCount()){ toast("Your cart is empty \u2014 add something delicious first"); return; }
+/* ---------- Checkout (3 steps) ---------- */
+var od = {}, orderCode = "", waLink = "";
+function openCheckout() {
+  if (cartCount() === 0) { toast("Your cart is empty — add something sweet first."); return; }
   toggleCart(false);
-  order = { step: 1, code: "" };
-  renderStep();
-  $("modal").classList.add("open");
-  $("overlay").classList.add("open");
+  var m = document.getElementById("modal"), o = document.getElementById("overlay");
+  if (m) m.classList.add("open");
+  if (o) o.classList.add("open");
+  renderStep(1);
 }
-function closeModal(){
-  $("modal").classList.remove("open");
-  if (!$("drawer").classList.contains("open")) $("overlay").classList.remove("open");
+function closeModal() {
+  var m = document.getElementById("modal"), o = document.getElementById("overlay"), d = document.getElementById("drawer");
+  if (m) m.classList.remove("open");
+  if (o && d && !d.classList.contains("open")) o.classList.remove("open");
 }
-function renderStep(){
-  var bar = $("stepsBar").children, i;
-  for (i = 0; i < 3; i++) bar[i].className = i < order.step ? "on" : "";
-  if (order.step === 1){
-    $("sheetBody").innerHTML =
-      '<h3 class="co-title">Your details</h3>'
-      + '<p class="co-sub">Step 1 of 3 \u2014 tell us where and when</p>'
-      + '<div class="field"><label>Your name</label><input id="coName" type="text" placeholder="Full name"></div>'
+function setSteps(n) {
+  var bar = document.getElementById("stepsBar"); if (!bar) return;
+  for (var i = 0; i < bar.children.length; i++) {
+    bar.children[i].classList.toggle("on", i < n);
+  }
+}
+function renderStep(n) {
+  setSteps(n);
+  var b = document.getElementById("sheetBody"); if (!b) return;
+  if (n === 1) {
+    var placeLabel = (method === "delivery")
+      ? "Delivery address (street, area, city)"
+      : "Pickup note (anything we should know — optional)";
+    b.innerHTML = '<h3 class="co-title">Your details</h3>'
+      + '<p class="co-sub">Step 1 of 3 — where and when should your order reach you?</p>'
+      + '<div class="field"><label>Full name</label><input id="coName" type="text" placeholder="Your name"></div>'
       + '<div class="field"><label>Phone / WhatsApp</label><input id="coPhone" type="tel" placeholder="0801 234 5678"></div>'
-      + '<div class="field"><label>' + (method === "delivery" ? "Delivery" : "Pickup") + ' date &amp; time</label><input id="coWhen" type="datetime-local" min="' + minDateTime() + '"></div>'
-      + (method === "delivery" ? '<div class="field"><label>Delivery address</label><textarea id="coAddr" rows="2" placeholder="Street, area, nearest landmark"></textarea></div>' : '')
-      + '<div class="policy-note">Everything is made fresh: we need at least 24 hours&#39; notice, and we rest on Sundays.</div>'
-      + '<button class="btn-gold submit" onclick="toPayment()">Continue to payment</button>';
-  } else if (order.step === 2){
-    $("sheetBody").innerHTML =
-      '<h3 class="co-title">Payment</h3>'
-      + '<p class="co-sub">Step 2 of 3 \u2014 bank transfer only, before delivery</p>'
-      + '<div class="bank">'
-      + '<div class="row"><span>Bank</span><b>' + BANK.bank + '</b></div>'
-      + '<div class="row"><span>Account number</span><b>' + BANK.num + '</b><button class="copy" onclick="copyAcct()">Copy</button></div>'
-      + '<div class="row"><span>Account name</span><b>' + BANK.name + '</b></div>'
-      + '<div class="row"><span>Amount</span><b>' + fmt(order.total) + '</b></div>'
+      + '<div class="frow">'
+      + '<div class="field"><label>Date</label><input id="coDate" type="date"></div>'
+      + '<div class="field"><label>Time</label><select id="coTime" style="width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-family:\'Jost\',sans-serif;font-size:.95rem;color:var(--ink);">'
+      + '<option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>'
+      + '<option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>'
+      + '<option>4:00 PM</option><option>5:00 PM</option></select></div>'
       + '</div>'
-      + '<div class="policy-note">Transfer the exact amount, then confirm \u2014 your order goes to the kitchen and to our WhatsApp. No refunds within 48 hours of your delivery date.</div>'
-      + '<button class="btn-gold submit" onclick="toConfirm()">I&#39;ve paid \u2014 confirm order</button>'
-      + '<a class="backlink" href="#" onclick="order.step=1;renderStep();return false;">&larr; Back to details</a>';
-  } else {
-    $("sheetBody").innerHTML =
-      '<div class="done-badge">&#10003;</div>'
-      + '<div class="order-code">' + order.code + '</div>'
-      + '<p class="done-sub">Thank you, ' + order.name.split(" ")[0] + '! Your order is with the kitchen.<br>Tap below to send it to our WhatsApp so we can confirm your ' + (method === "delivery" ? "delivery" : "pickup") + ' time.</p>'
-      + '<button class="btn-gold submit" onclick="sendOrderWA()">Send order on WhatsApp</button>'
-      + '<a class="backlink" href="#" onclick="closeModal();return false;">Done</a>';
-  }
-}
-function toPayment(){
-  var name = $("coName").value.trim(), phone = $("coPhone").value.trim(), when = $("coWhen").value;
-  var addr = method === "delivery" ? $("coAddr").value.trim() : "";
-  if (!name || !phone || !when){ toast("Please fill in your name, phone and date"); return; }
-  if (method === "delivery" && !addr){ toast("Please add your delivery address"); return; }
-  var d = new Date(when);
-  if (d.getDay() === 0){ toast("We rest on Sundays \u2014 please pick Monday to Saturday"); return; }
-  if (d.getTime() < Date.now() + 24 * 3600 * 1000){ toast("We need at least 24 hours\u2019 notice \u2014 please pick a later time"); return; }
-  order.name = name; order.phone = phone; order.when = when; order.addr = addr;
-  order.sub = subtotal(); order.fee = fee(); order.total = order.sub + order.fee;
-  order.step = 2; renderStep();
-}
-function orderLines(){
-  return Object.keys(cart).map(function(k){
-    var p = prod(+k);
-    return "\u2022 " + cart[k] + "\u00D7 " + p.name + " \u2014 " + fmt(p.price * cart[k]);
-  }).join("\n");
-}
-function toConfirm(){
-  order.code = "RKL-" + Math.floor(1000 + Math.random() * 9000);
-  order.msg = "Hello Rukkels! New order " + order.code + "\n\n"
-    + orderLines() + "\n\n"
-    + "Subtotal: " + fmt(order.sub) + "\n"
-    + (method === "delivery" ? "Delivery: " + fmt(order.fee) + "\n" : "Pickup: free\n")
-    + "Total: " + fmt(order.total) + "\n\n"
-    + "Name: " + order.name + "\n"
-    + "Phone: " + order.phone + "\n"
-    + (method === "delivery"
-        ? "Delivery: " + order.when.replace("T", " at ") + "\nAddress: " + order.addr + "\n"
-        : "Pickup: " + order.when.replace("T", " at ") + "\n")
-    + "\nPaid by bank transfer (" + BANK.bank + ").";
-  order.step = 3; renderStep();
-  cart = {}; renderCart();
-}
-function sendOrderWA(){
-  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(order.msg), "_blank");
-}
-
-/* ---------- catering form ---------- */
-function caterSubmit(e){
-  e.preventDefault();
-  var name = $("evName").value.trim(), phone = $("evPhone").value.trim();
-  var type = $("evType").value, guests = $("evGuests").value;
-  var date = $("evDate").value, msg = $("evMsg").value.trim();
-  if (!name || !phone || !date){ toast("Please add your name, phone and event date"); return false; }
-  var d = new Date(date + "T12:00:00");
-  if (d.getDay() === 0){ toast("We rest on Sundays \u2014 please pick another date"); return false; }
-  var soon = new Date(); soon.setDate(soon.getDate() + 1); soon.setHours(0, 0, 0, 0);
-  if (d < soon){ toast("We need at least 24 hours\u2019 notice \u2014 please pick a later date"); return false; }
-  var text = "Hello Rukkels! Catering request\n\n"
-    + "Name: " + name + "\nPhone: " + phone + "\n"
-    + "Event: " + type + "\nGuests: " + guests + "\nDate: " + date + "\n"
-    + (msg ? "Details: " + msg + "\n" : "")
-    + "\nSent from the website.";
-  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank");
-  toast("Opening WhatsApp \u2014 press send and we\u2019ll take it from there");
-  e.target.reset();
-  return false;
-}
-
-/* ---------- small utilities ---------- */
-function copyAcct(){
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(BANK.num);
-  }
-  toast("Account number copied \u2014 " + BANK.num);
-}
-var toastT;
-function toast(msg){
-  var t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(toastT);
-  toastT = setTimeout(function(){ t.classList.remove("show"); }, 2600);
-}
-
-/* ---------- extras: cart memory + closed banner ---------- */
-function loadCart(){
-  try{
-    var m = localStorage.getItem("rukkels_method");
-    if (m === "delivery" || m === "pickup") method = m;
-    var raw = localStorage.getItem("rukkels_cart");
-    if (raw){
-      var parsed = JSON.parse(raw), clean = {};
-      for (var k in parsed){
-        if (prod(+k) && parsed[k] > 0) clean[k] = parsed[k];
-      }
-      return clean;
+      + '<div class="field"><label>' + placeLabel + '</label><textarea id="coPlace" rows="2" placeholder="e.g. 12 Woji Road, GRA, Port Harcourt"></textarea></div>'
+      + '<p class="policy-note">Every product needs at least 24 hours&#39; notice. We are closed on Sundays. Payment is by bank transfer before delivery, and we cannot offer refunds within 48 hours of your delivery date.</p>'
+      + '<button class="btn-gold submit" onclick="stepOne()">Continue to payment</button>';
+    var cd = document.getElementById("coDate");
+    if (cd) {
+      var t = new Date(); t.setDate(t.getDate() + 1);
+      var mm = ("0" + (t.getMonth() + 1)).slice(-2), dd = ("0" + t.getDate()).slice(-2);
+      cd.min = t.getFullYear() + "-" + mm + "-" + dd;
     }
-  } catch(e){}
-  return {};
-}
-function saveCart(){
-  try{
-    localStorage.setItem("rukkels_cart", JSON.stringify(cart));
-    localStorage.setItem("rukkels_method", method);
-  } catch(e){}
-}
-function closedCheck(){
-  var now = new Date(), day = now.getDay(), hr = now.getHours();
-  var b = $("closedBanner");
-  if (!b) return;
-  if (day === 0){
-    b.textContent = "We rest on Sundays \u2014 orders placed now will be prepared from Monday. \uD83D\uDC9B";
-    b.classList.add("show");
-  } else if (hr < 8 || hr >= 17){
-    b.textContent = "We\u2019re closed right now (Mon\u2013Sat, 8am\u20135pm) \u2014 orders placed now start from 8am.";
-    b.classList.add("show");
-  } else {
-    b.classList.remove("show");
+  }
+  if (n === 2) {
+    b.innerHTML = '<h3 class="co-title">Make payment</h3>'
+      + '<p class="co-sub">Step 2 of 3 — transfer exactly this amount, then tap below.</p>'
+      + '<div class="bank">'
+      + '<div class="row"><span>Bank</span><b>' + BANK.name + '</b></div>'
+      + '<div class="row"><span>Account name</span><b>' + BANK.acctName + '</b></div>'
+      + '<div class="row"><span>Account no.</span><b>' + BANK.number + '</b><button class="copy" onclick="copyAcct()">Copy</button></div>'
+      + '<div class="row"><span>Amount</span><b>' + fmt(cartGrand()) + '</b></div>'
+      + '</div>'
+      + '<p class="policy-note">Your order is prepared only after payment is confirmed. No refunds within 48 hours of your delivery date.</p>'
+      + '<button class="btn-gold submit" onclick="finishOrder()">I have made the transfer</button>'
+      + '<span class="backlink" onclick="renderStep(1)">&larr; Back to details</span>';
+  }
+  if (n === 3) {
+    b.innerHTML = '<div class="done-badge">&#10003;</div>'
+      + '<h3 class="co-title" style="text-align:center">Thank you, ' + od.name.split(" ")[0] + '!</h3>'
+      + '<div class="order-code">' + orderCode + '</div>'
+      + '<p class="done-sub">Your order is in. Tap below to send it to us on WhatsApp so we can confirm your payment and start preparing — remember, everything is made fresh with 24 hours&#39; notice.</p>'
+      + '<a class="btn-gold submit" style="display:block;text-decoration:none" href="' + waLink + '" target="_blank" rel="noopener">Send order on WhatsApp</a>'
+      + '<span class="backlink" onclick="closeModal()">Close</span>';
   }
 }
-
-/* ---------- page behaviour ---------- */
-var io = new IntersectionObserver(function(es){
-  es.forEach(function(e){
-    if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-  });
-}, { threshold: .12 });
-document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
-
-window.addEventListener("scroll", function(){
-  $("hd").classList.toggle("scrolled", window.scrollY > 10);
-});
-document.addEventListener("keydown", function(e){
-  if (e.key === "Escape"){ closeModal(); toggleCart(false); toggleNav(false); }
-});
-
-/* ---------- init ---------- */
-$("evDate").min = minDateTime().slice(0, 10);
-renderFilters();
-renderMenu();
-setMethod(method);
-closedCheck();
-setInterval(closedCheck, 60000);
-```
-
-This version has everything: the 20 products, cart and checkout, all your business rules, **plus** the three extras (cart memory, closed banner, WhatsApp preview support) and the testimonials wiring. The very last line must be `setInterval(closedCheck, 60000);` — if your file ends there, the copy is complete.
-
-After saving, open `index.html` and you should see the full body again. It's about 8:45am now, so the closed banner should be hidden — but if you open the site before 8am, after 5pm, or tomorrow (Sunday), you'll see the notice bar at the top. Let me know how it looks, Ma'am.
+function stepOne() {
+  var name = gv("coName"), phone = gv("coPhone"), date = gv("coDate"),
+      time = gv("coTime"), place = gv("coPlace");
+  if (!name || !phone) { toast("Please fill in your name and phone number."); return; }
+  if (!date) { toast("Please choose your date."); return; }
+  var d = new Date(date + "T00:00:00");
+  var tom = new Date(); tom.setDate(tom.getDate() + 1); tom.setHours(0, 0, 0, 0);
+  if (d < tom) { toast("We need at least 24 hours' notice — please pick a later date."); return; }
+  if (d.getDay() === 0) {
