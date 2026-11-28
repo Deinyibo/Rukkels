@@ -333,3 +333,80 @@ footer p{font-size:.9rem;margin-bottom:9px}
     <div class="menu-grid" id="menuGrid"></div>
   </div>
 </section>
+Ma'am, here is Part 2 — the rest of the file. Paste it directly underneath Part 1, with no gap and nothing repeated:
+
+```html
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Order in three <em>easy</em> steps</h2>
+      <div class="ornament">&#10022; &#10022; &#10022;</div>
+    </div>
+    <div class="how-grid">
+      <div class="step reveal"><div class="num">01</div><h3>Choose &amp; order</h3><p>Pick your favourites from the menu and check out — at least 24 hours before you need them.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Pay by transfer</h3><p>Our bank details appear at checkout. Payment confirms your order before delivery.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>We deliver</h3><p>Fresh from our kitchen to your agreed date, time and place — anywhere in Lagos.</p></div>
+    </div>
+    <div class="policy-strip">
+      <div class="policy reveal"><span class="ic">&#128336;</span><div><strong>Open Monday – Saturday, 8am – 5pm.</strong> We rest on Sundays, so Sunday deliveries aren't available.</div></div>
+      <div class="policy reveal"><span class="ic">&#128197;</span><div><strong>24 hours' notice per product.</strong> Everything is made fresh to order — good things take a little time.</div></div>
+      <div class="policy reveal"><span class="ic">&#127974;</span><div><strong>Bank transfer only.</strong> Payment is required in full before delivery.</div></div>
+      <div class="policy reveal"><span class="ic">&#8617;&#65039;</span><div><strong>No refunds within 48 hours</strong> of your delivery date, as your order is already in preparation.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="catering">
+  <div class="wrap">
+    <div class="cater reveal">
+      <div>
+        <span class="eyebrow">Catering &amp; events</span>
+        <h2>Planning something <em>special?</em></h2>
+        <p>Weddings, birthdays, corporate events — tell us what you're dreaming of and we'll craft a menu your guests will talk about for weeks.</p>
+        <div class="facts">
+          <div><span class="tick">&#10003;</span>Custom cake design consultations</div>
+          <div><span class="tick">&#10003;</span>Full small-chops &amp; tray spreads</div>
+          <div><span class="tick">&#10003;</span>500+ events served across Lagos</div>
+        </div>
+      </div>
+      <form class="cater-form" onsubmit="caterSubmit(event)">
+        <h3>Request a quote</h3>
+        <p>Tell us about your event — we reply within business hours (Mon–Sat, 8am–5pm).</p>
+        <div class="two">
+          <div class="field"><label>Your name</label><input id="cf-name" required placeholder="Adaeze Okafor"></div>
+          <div class="field"><label>Phone / WhatsApp</label><input id="cf-phone" required placeholder="0801 234 5678"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>Event date</label><input type="date" id="cf-date" required></div>
+          <div class="field"><label>Guests</label><input type="number" id="cf-guests" min="10" placeholder="100" required></div>
+        </div>
+        <div class="field"><label>Tell us about it</label><textarea id="cf-msg" rows="3" placeholder="Wedding in Lekki, need a 3-tier cake + small chops for 100…"></textarea></div>
+        <button class="submit" type="submit">Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="love">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Love notes</span>
+      <h2>What our <em>customers</em> say</h2>
+      <div class="ornament">&#10022; &#10022; &#10022;</div>
+    </div>
+    <div class="notes-grid">
+      <div class="note reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"The red velvet cake for my mum's 60th was the centrepiece of the party. Everyone asked who made it."</p>
+        <div class="who"><div><b>Mrs. Adaeze O.</b><span>Birthday cake, Lekki</span></div><button class="heart" onclick="love(this)">&#9825; <span>24</span></button></div>
+      </div>
+      <div class="note reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"Rukkels catered our office end-of-year party — 200 guests, and the small chops finished before anything else."</p>
+        <div class="who"><div><b>Mr. Tunde A.</b><span>Corporate catering, VI</span></div><button class="heart" onclick="love(this)">&#9825; <span>31</span></button></div>
+      </div>
+      <div class="note reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"Ordered on Tuesday, delivered Saturday morning exactly as promised. Fresh, beautiful, delicious."</p>
+        <div class="who"><div><b>Miss Funmi B.</b><span>Party trays, Ikeja</span></div><button class="heart" onclick="love(this)">&#9825;
