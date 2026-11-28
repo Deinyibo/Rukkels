@@ -1,7 +1,5 @@
 # Rukkels Foods'n'More — Website README
 
-# Rukkels Foods'n'More — Website README
-
 A single-page website for **Rukkels Foods'n'More** — celebration cakes, small chops, event trays and drinks, made fresh to order in Port Harcourt, Rivers State, Nigeria (est. 2021).
 
 Built as plain HTML, CSS and JavaScript — no frameworks, no build tools, no server code. It runs by simply opening the page in a browser.
