@@ -127,6 +127,7 @@ function renderCart(){
   $("feeRow").style.display = (method === "delivery" && n) ? "flex" : "none";
   $("feeVal").textContent = fmt(fee());
   $("grandTotal").textContent = fmt(sub + fee());
+    saveCart();
 }
 function setMethod(m){
   method = m;
