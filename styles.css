@@ -396,3 +396,25 @@ footer a:hover{color:var(--gold-soft);}
   .frow{grid-template-columns:1fr;}
   .foot-grid{grid-template-columns:1fr;gap:30px;}
 }
+/* ---------- Extras: closed banner + testimonials ---------- */
+#closedBanner{
+  display:none;background:var(--plum);color:var(--gold-soft);
+  text-align:center;font-size:.85rem;letter-spacing:.04em;
+  padding:11px 5vw;font-weight:400;
+}
+#closedBanner.show{display:block;}
+.love-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+.love-card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:32px 28px;transition:.3s;
+}
+.love-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.stars{color:var(--gold);letter-spacing:4px;margin-bottom:14px;font-size:.95rem;}
+.love-card p{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.2rem;line-height:1.5;margin-bottom:16px;color:var(--ink);
+}
+.love-card b{
+  font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--rose-deep);font-weight:600;
+}
