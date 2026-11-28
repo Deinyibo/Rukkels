@@ -127,13 +127,13 @@ function renderCart(){
   $("feeRow").style.display = (method === "delivery" && n) ? "flex" : "none";
   $("feeVal").textContent = fmt(fee());
   $("grandTotal").textContent = fmt(sub + fee());
-    saveCart();
+  saveCart();
 }
 function setMethod(m){
   method = m;
   $("mPickup").classList.toggle("on", m === "pickup");
   $("mDelivery").classList.toggle("on", m === "delivery");
-    saveCart();
+  saveCart();
   renderCart();
 }
 function toggleCart(force){
@@ -277,6 +277,43 @@ function toast(msg){
   toastT = setTimeout(function(){ t.classList.remove("show"); }, 2600);
 }
 
+/* ---------- extras: cart memory + closed banner ---------- */
+function loadCart(){
+  try{
+    var m = localStorage.getItem("rukkels_method");
+    if (m === "delivery" || m === "pickup") method = m;
+    var raw = localStorage.getItem("rukkels_cart");
+    if (raw){
+      var parsed = JSON.parse(raw), clean = {};
+      for (var k in parsed){
+        if (prod(+k) && parsed[k] > 0) clean[k] = parsed[k];
+      }
+      return clean;
+    }
+  } catch(e){}
+  return {};
+}
+function saveCart(){
+  try{
+    localStorage.setItem("rukkels_cart", JSON.stringify(cart));
+    localStorage.setItem("rukkels_method", method);
+  } catch(e){}
+}
+function closedCheck(){
+  var now = new Date(), day = now.getDay(), hr = now.getHours();
+  var b = $("closedBanner");
+  if (!b) return;
+  if (day === 0){
+    b.textContent = "We rest on Sundays \u2014 orders placed now will be prepared from Monday. \uD83D\uDC9B";
+    b.classList.add("show");
+  } else if (hr < 8 || hr >= 17){
+    b.textContent = "We\u2019re closed right now (Mon\u2013Sat, 8am\u20135pm) \u2014 orders placed now start from 8am.";
+    b.classList.add("show");
+  } else {
+    b.classList.remove("show");
+  }
+}
+
 /* ---------- page behaviour ---------- */
 var io = new IntersectionObserver(function(es){
   es.forEach(function(e){
@@ -299,3 +336,8 @@ renderMenu();
 setMethod(method);
 closedCheck();
 setInterval(closedCheck, 60000);
+```
+
+This version has everything: the 20 products, cart and checkout, all your business rules, **plus** the three extras (cart memory, closed banner, WhatsApp preview support) and the testimonials wiring. The very last line must be `setInterval(closedCheck, 60000);` — if your file ends there, the copy is complete.
+
+After saving, open `index.html` and you should see the full body again. It's about 8:45am now, so the closed banner should be hidden — but if you open the site before 8am, after 5pm, or tomorrow (Sunday), you'll see the notice bar at the top. Let me know how it looks, Ma'am.
