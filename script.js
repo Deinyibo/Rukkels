@@ -296,4 +296,6 @@ document.addEventListener("keydown", function(e){
 $("evDate").min = minDateTime().slice(0, 10);
 renderFilters();
 renderMenu();
-renderCart();
+setMethod(method);
+closedCheck();
+setInterval(closedCheck, 60000);
